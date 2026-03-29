@@ -1,0 +1,133 @@
+Fix and fully connect my Silicon Curator project so all UI elements actually work. Do NOT rebuild — debug and enhance existing code.
+
+---
+
+1. FIX IMAGE DISPLAY (CRITICAL):
+
+* Ensure all laptop cards show real images
+
+* Verify:
+
+  * laptop.image exists in dataset
+  * correct binding: <img src={laptop.image} />
+
+* Add fallback:
+  if image fails → show placeholder
+
+* Ensure images are properly sized and responsive
+
+---
+
+2. FIX FILTER BUTTONS (All, Gaming, Coding, etc.):
+
+* Add onClick handlers to each button
+
+* When clicked:
+
+  * Update active filter state
+  * Filter laptops dynamically (no page reload)
+
+* Example:
+  if (filter === "Gaming") show laptops where gaming_score > threshold
+
+* Highlight active button visually
+
+---
+
+3. FIX SEARCH + FILTER INTEGRATION:
+
+* Ensure:
+
+  * Filters + search bar + smart filters ALL work together
+
+* Combine filters:
+  budget + use case + RAM + GPU
+
+* Update UI instantly after filtering
+
+---
+
+4. BUILD FULLY WORKING COMPARE SYSTEM:
+
+* Add "Add to Compare" button on each laptop
+
+* Store selected laptops in:
+  localStorage or global state
+
+* Limit: max 3 laptops
+
+* Create Compare Page:
+
+  * Show selected laptops side-by-side
+
+* Display:
+  CPU, RAM, GPU, Battery, Weight, Scores
+
+* Add remove option
+
+* Add AI Verdict:
+  call backend → return best option
+
+---
+
+5. FIX STATE MANAGEMENT (IMPORTANT):
+
+* Ensure selected laptops persist across pages
+* Use:
+  localStorage OR global JS state
+
+---
+
+6. UI SMOOTHNESS IMPROVEMENTS:
+
+* Add:
+
+  * loading skeletons
+  * smooth transitions
+  * hover animations
+
+* Prevent layout jumps
+
+* Add:
+  "Searching..." state
+  "Loading..." state
+
+---
+
+7. FIX BUTTON INTERACTIONS:
+
+* Ensure ALL buttons:
+
+  * clickable
+  * responsive
+  * trigger correct actions
+
+* Add console logs to debug clicks
+
+---
+
+8. PERFORMANCE IMPROVEMENTS:
+
+* Avoid reloading full page
+* Update only necessary components
+
+---
+
+9. FINAL DEBUGGING:
+
+* Fix any broken UI sections
+* Remove dead code
+* Ensure no empty states
+
+---
+
+FINAL GOAL:
+
+Make the website fully functional with:
+
+* Working images
+* Working filters
+* Fully functional compare page
+* Smooth UI interactions
+
+Everything should feel responsive and real.

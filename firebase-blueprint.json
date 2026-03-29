@@ -1,0 +1,66 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "User Profile",
+      "description": "Stores user preferences and profile information.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string" },
+        "displayName": { "type": "string" },
+        "email": { "type": "string" },
+        "photoURL": { "type": "string" },
+        "role": { "type": "string", "enum": ["user", "admin"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "preferences": {
+          "type": "object",
+          "properties": {
+            "workflow": { "type": "string" },
+            "budget": { "type": "number" },
+            "portability": { "type": "string" }
+          }
+        }
+      },
+      "required": ["uid", "email"]
+    },
+    "SavedLaptop": {
+      "title": "Saved Laptop",
+      "description": "Laptops saved by the user for comparison or later viewing.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string" },
+        "laptopId": { "type": "string" },
+        "name": { "type": "string" },
+        "price": { "type": "number" },
+        "specs": { "type": "object" },
+        "savedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "laptopId"]
+    },
+    "ChatMessage": {
+      "title": "Chat Message",
+      "description": "A message in a chat conversation with the AI Curator.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string" },
+        "role": { "type": "string", "enum": ["user", "model"] },
+        "content": { "type": "string" },
+        "timestamp": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "role", "content", "timestamp"]
+    }
+  },
+  "firestore": {
+    "/users/{uid}": {
+      "schema": "UserProfile",
+      "description": "User profile data."
+    },
+    "/users/{uid}/saved_laptops/{laptopId}": {
+      "schema": "SavedLaptop",
+      "description": "Laptops saved by a specific user."
+    },
+    "/users/{uid}/chats/{chatId}": {
+      "schema": "ChatMessage",
+      "description": "Chat history for a specific user."
+    }
+  }
+}

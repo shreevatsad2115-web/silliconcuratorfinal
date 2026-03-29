@@ -1,0 +1,5 @@
+{
+  "name": "Silicon Curator",
+  "description": "High-end AI digital concierge for finding the perfect laptop with machine learning insights.",
+  "requestFramePermissions": ["microphone", "geolocation"]
+}
